@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Layout & Grid */
+    --container-template-row: 60px 5fr 60px;
+
+    --bookshelf-template-row: repeat(auto-fill, minmax(150px, 3fr));
+    --bookshelf-template-column: repeat(4, 1fr);
+
+    /* Typography */
+    --header-font-size: clamp(.9rem, 1.2rem, 2rem);
+    --button-font-size: clamp(0.5rem, 1rem, 3rem);
+
+    /* colors */
+    --view-border-color: #3E363F;
+    --book-shelf-color: #73A580;
+    --body-color: #E1AD01;
+
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    background-color: var(--view-border-color);
+}
+
+.container {
+    background-color: var(--view-border-color);
+    display: grid;
+    grid-template-rows: var(--container-template-row);
+    height: 100vh;
+    margin: 0px 50px;
+}
+
+/* header */
+.header {
+    background-color: var(--view-border-color);
+    font-size: var(--header-font-size);
+    display: flex;
+    justify-content: center;
+    color: white;
+}
+
+.action {
+    width: 6em;
+    height: 3em;
+    font-size: 1.3em;
+    cursor: pointer;
+    border-radius: 0;
+    border: 2px solid #0a0a0a;
+    background-color: var(--view-border-color);
+    padding: 6px 12px;
+    color: #f5f5f5;
+    box-shadow:
+        inset 0 1px #525252,
+        0 4px 6px -1px rgb(0 0 0 / 0.1),
+        0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.action:hover {
+    background-color: #262626;
+}
+
+/* body */
+.body {
+    background-color: var(--body-color);
+    display: grid;
+    grid-template-rows: 100px 1fr;
+    place-items: center;
+    max-height: 100vh;
+}
+
+.Bookshelf {
+    background-color: var(--book-shelf-color);
+    display: grid;
+    grid-template-columns: var(--bookshelf-template-column);
+    grid-template-rows: var(--bookshelf-template-row);
+    gap: 40px;
+    overflow-y: scroll;
+    border: 2px solid;
+    max-height: 70vh;
+    width: 95%;
+    padding: 40px;
+    box-shadow: 3.0px 5.9px 5.9px hsl(0deg 0% 0% / 0.41);
+}
+
+.book {
+    background-color: #ddd;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    padding: 16px;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.1),
+        0 6px 6px rgba(0, 0, 0, 0.1);
+}
+
+.book:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.book-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #2d2d2d;
+}
+
+.book-author {
+    margin: 0;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.book-controls {
+    display: flex;
+    justify-content: right;
+    gap: 10px;
+    margin-top: 10px;
+}
