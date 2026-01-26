@@ -14,31 +14,36 @@
             <h1>library</h1>
         </div>
         <main class="body">
-            <button class="action" id="add">Add Book</button>
-            <div class="Bookshelf">
+            <button class="action">Add Book</button>
+            <dialog class="add-book">
+                <form action="" method="dialog">
+                    <div>
+                        <div>
+                            <label for="book_title">Title:</label>
+                            <input type="text" id="book_title" required>
 
-                <div class="book" data-book-id="1">
-                    <div class="book-info">
-                        <h3 class="book-title">The Great Gatsby</h3>
-                        <p class="book-author">by F. Scott Fitzgerald</p>
+                        </div>
+                        <div>
+                            <label for="author">author:</label>
+                            <input type="text" id="author" required>
+                        </div>
+                        <div>
+                            <label for="num_pages">Number of pages:</label>
+                            <input type="number" id="num_pages" required>
+                        </div>
+                        <div>
+                            <label>Have you Read this book?:</label>
+                            <input type="radio" name="read_status" id="yes" value="yes" checked required>
+                            <label for="yes">Yes</label>
+
+                            <input type="radio" name="read_status" id="no" value="no" required>
+                            <label for="no">No</label>
+                        </div>
+                        <button id="add" type="submit" close>Add Book</button>
                     </div>
-                    <hr>
-                    <div class="book-controls">
-                        <button class="status-btn read">Read</button>
-                        <button class="delete-btn">Delete</button>
-                    </div>
-                </div>
-                <div class="book" data-book-id="1">
-                    <div class="book-info">
-                        <h3 class="book-title">The Great Gatsby</h3>
-                        <p class="book-author">by F. Scott Fitzgerald</p>
-                    </div>
-                    <hr>
-                    <div class="book-controls">
-                        <button class="status-btn read">Read</button>
-                        <button class="delete-btn">Delete</button>
-                    </div>
-                </div>
+                </form>
+            </dialog>
+            <div class="Bookshelf">
 
             </div>
         </main>

@@ -8,7 +8,7 @@
     /* Layout & Grid */
     --container-template-row: 60px 5fr 60px;
 
-    --bookshelf-template-row: repeat(auto-fill, minmax(150px, 3fr));
+    --bookshelf-template-row: repeat(auto-fill, 1fr);
     --bookshelf-template-column: repeat(4, 1fr);
 
     /* Typography */
@@ -24,6 +24,14 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 1rem;
     background-color: var(--view-border-color);
+}
+
+span {
+    color: black;
+}
+
+button {
+    cursor: pointer;
 }
 
 .container {
@@ -47,7 +55,6 @@
     width: 6em;
     height: 3em;
     font-size: 1.3em;
-    cursor: pointer;
     border-radius: 0;
     border: 2px solid #0a0a0a;
     background-color: var(--view-border-color);
@@ -60,7 +67,25 @@
 }
 
 .action:hover {
-    background-color: #262626;
+    background-color: #202020;
+}
+
+/* Dialog */
+.add-book {
+    height: 20vh;
+    width: 40vw;
+    align-self: center;
+    justify-self: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+form>* {
+    margin-top: 30px;
 }
 
 /* body */
@@ -94,7 +119,6 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 12px;
     box-shadow:
         0 10px 20px rgba(0, 0, 0, 0.1),
         0 6px 6px rgba(0, 0, 0, 0.1);
@@ -113,14 +137,23 @@
 }
 
 .book-author {
-    margin: 0;
+    margin-bottom: 10px;
     color: #777;
     font-size: 0.9rem;
+}
+
+.book-pages {
+    margin-top: 10px;
 }
 
 .book-controls {
     display: flex;
     justify-content: right;
     gap: 10px;
-    margin-top: 10px;
+}
+
+.status-btn {
+    border: solid 1px #777;
+    width: 70px;
+    height: 35px;
 }
